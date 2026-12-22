@@ -120,6 +120,7 @@ svg{width:100%;height:auto;overflow:visible}
 .facts{display:grid;gap:.35rem;margin:0 0 1.6rem}
 .facts dt{font-weight:500}
 .facts dd{margin:0 0 .85rem;color:var(--ink-2)}
+.facts dd:has(+ dd){margin-bottom:0}
 .links{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;margin:0;padding:0}
 .icon-btn{display:inline-flex;align-items:center;justify-content:center;min-width:2.5rem;min-height:2.5rem}
 .links a i{margin-right:.45rem}

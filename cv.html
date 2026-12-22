@@ -15,13 +15,15 @@
   h1 { font-size: 18pt; margin: 0 0 1pt; }
   h2 { font-size: 11pt; margin: 8pt 0 3pt; padding-bottom: 1.5pt; border-bottom: 0.6pt solid #000; }
   h3 { font-size: 10pt; margin: 6pt 0 1pt; }
+  h4 { font-size: 10pt; font-weight: normal; font-style: italic; margin: 6pt 0 1pt; }
+  h3 + h4 { margin-top: 2pt; }
   p { margin: 0 0 2pt; }
   ul { margin: 1pt 0 3pt; padding-left: 13pt; }
   li { margin: 0 0 2pt; }
   a { color: #000; text-decoration: none; }
   .role { font-size: 11pt; margin-bottom: 3pt; }
   .nw { white-space: nowrap; }
-  h2, h3 { break-after: avoid; }
+  h2, h3, h4 { break-after: avoid; }
   li, p, ul { break-inside: avoid; }
   h3 + p { break-after: avoid; }
   ul + p { break-before: avoid; }
@@ -49,20 +51,8 @@
 <p>Security: multi-factor sign-in, rate limiting, penetration testing, audit logging</p>
 
 <h2>Experience</h2>
-<h3>Intermediate Full-Stack Engineer | Blue Bean Software | Mar 2026 – Present</h3>
-<p>Fibre sales platform for an internet provider.</p>
-<ul>
-  <li>Built the sales rep app: sale capture, coverage checks, orders and commissions. Live since October 2026.</li>
-  <li>Built partner bonuses, payout tools and the executive dashboard, and extended the commission engine.</li>
-  <li>Built a WhatsApp payment bot, with AI answers limited to an approved knowledge base.</li>
-  <li>Maintain the Supabase backend: database functions, row-level security, migrations and API integrations.</li>
-  <li>Maintain n8n workflows with error handling and retries, and the DigitalOcean server they run on.</li>
-  <li>Support production: diagnose incidents across the whole stack and fix the root cause.</li>
-</ul>
-<p>Technologies: Vue 3, TypeScript, Vuetify, Pinia, Supabase, PostgreSQL, n8n, Botpress, Vitest, Playwright</p>
-
-<h3>Junior Software Engineer | Blue Bean Software | Nov 2025 – Present</h3>
-<p>Multi-tenant lending platform, South Africa and Namibia.</p>
+<h3>Junior Software Developer | Blue Bean Software | Nov 2025 – Present</h3>
+<h4>Multi-tenant lending platform, Nov 2025 – Present</h4>
 <ul>
   <li>Moved bank submissions to a new vendor without resubmitting applications already in flight.</li>
   <li>Upgraded the platform from Laravel 8 to Laravel 13 and PHP 8.4, now in testing on UAT.</li>
@@ -73,6 +63,17 @@
   <li>Support production: find the root cause, fix it, and write the post-mortem and runbook.</li>
 </ul>
 <p>Technologies: PHP, Laravel, Vue, MySQL, Redis, SOAP, Docker, Amazon Bedrock, AWS</p>
+
+<h4>Fibre sales platform, Mar 2026 – Present</h4>
+<ul>
+  <li>Built the sales rep app: sale capture, coverage checks, orders and commissions. Live since October 2026.</li>
+  <li>Built partner bonuses, payout tools and the executive dashboard, and extended the commission engine.</li>
+  <li>Built a WhatsApp payment bot, with AI answers limited to an approved knowledge base.</li>
+  <li>Maintain the Supabase backend: database functions, row-level security, migrations and API integrations.</li>
+  <li>Maintain n8n workflows with error handling and retries, and the DigitalOcean server they run on.</li>
+  <li>Support production: diagnose incidents across the whole stack and fix the root cause.</li>
+</ul>
+<p>Technologies: Vue 3, TypeScript, Vuetify, Pinia, Supabase, PostgreSQL, n8n, Botpress, Vitest, Playwright</p>
 
 <h3>Full-Stack Developer (Contract) | Hit The Road Today | Aug 2024 – Aug 2026</h3>
 <p>Travel booking platform.</p>
