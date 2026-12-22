@@ -1,16 +1,24 @@
 
 :root{
   --sand:#F7E7D8; --sand-2:#F0D6C1; --sand-3:#E6C3A8;
-  --ink:#2C1E15; --ink-2:#6E5645; --ink-3:#957B66;
+  --ink:#2C1E15; --ink-2:#654E3E; --ink-3:#957B66;
   --ochre:#B85C2B; --glow:#F2B872;
   --display:'Bricolage Grotesque',Georgia,serif;
   --sans:'Plus Jakarta Sans',system-ui,sans-serif;
   --pad:clamp(1.1rem,4vw,3.5rem);
+  /* Four text sizes for the whole site. Pick one of these, never a raw number. */
+  --fs-name:5.8vw;                       /* your name line: sized to fit beside the photo */
+  --fs-title:clamp(1.25rem,2vw,1.5rem);  /* section titles */
+  --fs-body:1.0625rem;                   /* everything you read */
+  --fs-small:.875rem;                    /* menu, tags, captions */
+  --ochre-text:#8A3F18;                  /* the ochre, dark enough for small headings */
 }
+@media (min-width:600px){:root{--fs-name:3.55vw}}
+@media (min-width:900px){:root{--fs-name:min(3.05vw,2.25rem)}}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  margin:0;color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.6;
+  margin:0;color:var(--ink);font-family:var(--sans);font-size:var(--fs-body);line-height:1.6;
   background:
     radial-gradient(120% 80% at 78% -10%, var(--glow) 0%, transparent 55%),
     radial-gradient(100% 70% at 8% 8%, #FFF6ED 0%, transparent 50%),
@@ -27,15 +35,39 @@ a{color:inherit}
   display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:0 var(--pad);pointer-events:none}
 .pill{pointer-events:auto;display:flex;align-items:center;gap:.35rem;background:rgba(255,252,248,.82);
   backdrop-filter:blur(10px);border-radius:999px;padding:.4rem;box-shadow:0 6px 22px rgba(80,45,20,.13)}
-.pill a{text-decoration:none;font-weight:500;font-size:.95rem;padding:.42rem .95rem;border-radius:999px;white-space:nowrap}
+.pill a{text-decoration:none;font-weight:500;font-size:var(--fs-small);padding:.42rem .95rem;border-radius:999px;white-space:nowrap}
 .pill a:hover{background:var(--sand-2)}
-.mono-mark{font-family:var(--display);font-weight:800;font-size:1.05rem;padding:.42rem .8rem;letter-spacing:-.02em}
+/* the CV is the one thing a recruiter must find: a word, always on screen, and the only filled button */
+.pill .cv{background:var(--ink);color:#FFFCF8;font-weight:600}
+.pill .cv:hover{background:var(--ochre-text)}
+.mono-mark{font-family:var(--display);font-weight:800;padding:.42rem .8rem;letter-spacing:-.02em}
 
 /* hero */
-.hero{min-height:min(82svh,46rem);display:flex;flex-direction:column;justify-content:center;padding:clamp(6rem,14vh,9rem) var(--pad) clamp(2rem,5vh,3rem);max-width:1180px;margin:0 auto}
-h1{font-family:var(--display);font-weight:800;font-size:clamp(2.7rem,9.2vw,7rem);line-height:.94;
+/* photo on the left; name, what I do and the details stacked beside it, centred on the photo */
+.hero{max-width:1180px;margin:0 auto;padding:clamp(6.5rem,16vh,9rem) var(--pad) clamp(3rem,8vh,5rem);
+  display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:clamp(1rem,2.5vw,2rem);
+  grid-template-areas:"photo ." "photo name" "photo now" "photo meta" "photo ."}
+.portrait{grid-area:photo;align-self:center;width:clamp(6.5rem,17vw,12.5rem);height:auto;aspect-ratio:1;border-radius:50%;
+  object-fit:cover;object-position:50% 22%;box-shadow:0 12px 34px rgba(90,50,22,.2)}
+/* the narrower cut of the same bold font keeps the name on one line */
+.hero h1{grid-area:name;line-height:1.2;letter-spacing:-.025em;margin:0 0 .5rem;max-width:none;font-stretch:75%}
+.hero .now{grid-area:now;margin:0 0 .9rem;text-wrap:balance}
+.hero .meta{grid-area:meta}
+.chip.open{border-color:var(--ochre);color:var(--ink);font-weight:600}
+@media (min-width:900px){.hero h1{font-stretch:90%}}
+/* on a phone only the name fits beside the photo; the rest goes under it, full width */
+@media (max-width:599px){
+  .hero{grid-template-columns:28vw minmax(0,1fr);grid-template-rows:none;
+    grid-template-areas:"photo name" "now now" "meta meta"}
+  .portrait{width:28vw}
+  .hero h1{align-self:center;margin:0;font-stretch:100%}
+  .hero h1 span{display:block}
+  .hero h1 .sep{display:none}
+  .hero .now{font-size:var(--fs-small);margin:1.7rem 0 .9rem}
+}
+h1{font-family:var(--display);font-weight:800;font-size:var(--fs-name);line-height:.98;
   letter-spacing:-.035em;margin:0 0 1.4rem;max-width:15ch;text-wrap:balance}
-.lede{font-size:clamp(1.05rem,1.9vw,1.32rem);max-width:50ch;color:var(--ink-2);margin:0 0 1.6rem}
+.lede{max-width:50ch;color:var(--ink-2);margin:0 0 1.6rem}
 .meta{display:flex;flex-wrap:wrap;gap:.5rem;margin:0}
 
 .scroll-hint{margin:2.4rem 0 0;color:var(--ink-3);font-size:.9rem}
@@ -64,8 +96,8 @@ svg{width:100%;height:auto;overflow:visible}
 
 /* other work + skills */
 .block{max-width:1180px;margin:0 auto;padding:0 var(--pad) clamp(3rem,8vh,5rem)}
-.block > h2{font-family:var(--display);font-weight:800;font-size:clamp(1.7rem,3.6vw,2.5rem);
-  letter-spacing:-.025em;margin:0 0 .5rem}
+.block > h2{font-family:var(--display);font-weight:800;font-size:var(--fs-title);line-height:1.2;
+  letter-spacing:-.025em;margin:0 0 1.1rem}
 .block > .intro{color:var(--ink-2);max-width:52ch;margin:0 0 2.2rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1.1rem}
 .tile{background:rgba(255,252,248,.62);backdrop-filter:blur(6px);border-radius:22px;
@@ -73,7 +105,7 @@ svg{width:100%;height:auto;overflow:visible}
 .tile h3{font-family:var(--display);font-weight:800;font-size:1.3rem;letter-spacing:-.02em;margin:0 0 .5rem}
 .tile p{margin:0 0 .6rem}
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1.6rem 2.2rem}
-.skills h3{font-size:1rem;font-weight:600;margin:0 0 .5rem;color:var(--ochre)}
+.skills h3,.body h2{font-family:var(--sans);font-size:var(--fs-body);font-weight:600;margin:0 0 .5rem;color:var(--ochre-text)}
 .skills ul{list-style:none;margin:0;padding:0;color:var(--ink-2)}
 .skills li{padding:.16rem 0}
 .highlight{border-left:3px solid var(--ochre);padding:.2rem 0 .2rem 1.15rem;margin:0 0 1.6rem}
@@ -89,7 +121,7 @@ svg{width:100%;height:auto;overflow:visible}
 .facts dt{font-weight:500}
 .facts dd{margin:0 0 .85rem;color:var(--ink-2)}
 .links{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;margin:0;padding:0}
-.icon-btn{display:inline-flex;align-items:center;justify-content:center;min-width:2.5rem;min-height:2.5rem;font-size:1.05rem}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;min-width:2.5rem;min-height:2.5rem}
 .links a i{margin-right:.45rem}
 .links a{text-decoration:none;background:var(--ink);color:var(--sand);border-radius:999px;padding:.65rem 1.3rem;font-weight:500;display:inline-block}
 .links a:hover{background:var(--ochre)}
@@ -114,22 +146,21 @@ svg{width:100%;height:auto;overflow:visible}
 .crumb a:hover{color:var(--ink)}
 
 .page{max-width:1180px;margin:0 auto;padding:clamp(5.5rem,12vh,8rem) var(--pad) 2rem}
-.page h1{font-size:clamp(2.1rem,5.4vw,3.6rem);max-width:20ch;margin-bottom:1rem}
+.page h1{font-size:max(var(--fs-name),var(--fs-title));line-height:1.2;letter-spacing:-.025em;max-width:none;margin-bottom:.8rem}
 .page .lede{margin-bottom:1.2rem}
 .where{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem;padding:0;list-style:none}
 
 
 .body{max-width:1180px;margin:0 auto;padding:0 var(--pad) 3rem}
 .body > *{max-width:62ch}
-.body h2{font-family:var(--display);font-weight:800;font-size:clamp(1.4rem,3vw,1.9rem);
-  letter-spacing:-.02em;margin:2.6rem 0 .7rem}
+.body h2{margin:1.8rem 0 .4rem}
 .body p{margin:0 0 1rem}
-.body ul{margin:0 0 1.2rem;padding-left:1.1rem;color:var(--ink-2)}
+.body ul{margin:0 0 1.2rem;padding-left:1.1rem}
 .body li{margin-bottom:.4rem}
 .body figure{max-width:100%;margin:2rem 0;background:rgba(255,252,248,.62);
   backdrop-filter:blur(6px);border-radius:20px;padding:clamp(1rem,3vw,1.8rem)}
 .body figure svg{width:100%;height:auto;display:block;overflow:visible}
-.body figcaption{color:var(--ink-2);font-size:.92rem;margin-top:1rem;max-width:56ch}
+.body figcaption{color:var(--ink-2);font-size:var(--fs-small);margin-top:1rem;max-width:56ch}
 .evidence{background:rgba(255,252,248,.55);border-radius:16px;padding:1.1rem 1.3rem;
   color:var(--ink-2);font-size:.95rem;max-width:62ch}
 .evidence b{color:var(--ink);font-weight:600}
@@ -139,7 +170,7 @@ a.card-link{display:block;text-decoration:none;color:inherit;background:rgba(255
   backdrop-filter:blur(6px);border-radius:22px;padding:clamp(1.1rem,2.4vw,1.6rem);
   box-shadow:0 10px 32px rgba(90,50,22,.09);transition:box-shadow .2s}
 a.card-link:hover{box-shadow:0 14px 40px rgba(90,50,22,.16)}
-a.card-link h3{font-family:var(--display);font-weight:800;font-size:1.24rem;
+a.card-link h3{font-family:var(--display);font-weight:800;font-size:var(--fs-body);line-height:1.35;text-wrap:balance;
   letter-spacing:-.02em;margin:0 0 .45rem}
 a.card-link p{margin:0 0 .5rem;color:var(--ink)}
 a.card-link .cite{margin:0}
@@ -180,7 +211,7 @@ a.card-link .cite{margin:0}
   display:inline-flex; align-items:center; gap:.42rem;
   border:1px solid color-mix(in srgb, var(--ink) 24%, transparent);
   border-radius:5px; padding:.3rem .62rem;
-  font-size:.86rem; line-height:1.25; color:var(--ink-2);
+  font-size:var(--fs-small); line-height:1.25; color:var(--ink-2);
   background:transparent;
 }
 .chip{font-weight:500}
@@ -205,25 +236,20 @@ a.card-link .cite{margin:0}
      the page never scrolled to reveal them. */
   .chrome{gap:.4rem}
   .pill{gap:0;padding:.28rem;background:rgba(255,252,248,.96)}
-  .pill a{font-size:.86rem;padding:.55rem .6rem}
+  .pill a{padding:.55rem .6rem}
   .chrome .mono-mark{display:none}
   .pill .icon-btn{min-width:2.4rem;min-height:2.4rem;padding:0}
 }
 
-@media (max-width:700px){
-  /* Wide flow diagrams keep a legible size and scroll sideways inside their own
-     frame, instead of shrinking their labels to about 4px. The caption stays put. */
-  .body figure{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
-  .body figure svg{min-width:640px}
-  .body figcaption{position:sticky;left:0;max-width:calc(100vw - 5rem)}
-}
+/* Diagrams are drawn wide. On a phone they were cut in half, and the text already tells the story. */
+@media (max-width:700px){.body figure{display:none}}
 
 /* ======================================================== clickable cards */
 /* A card that is a link has to say so without hover, because a phone has no hover.
    Every linked card carries a visible call to action; pointer devices also get a lift. */
 a.card-link{display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease}
 a.card-link .more{margin-top:auto;padding-top:.85rem;display:inline-flex;align-items:center;gap:.5rem;
-  font-weight:600;font-size:.93rem;color:#9A4A1F}
+  font-weight:600;font-size:var(--fs-small);color:var(--ochre-text)}
 a.card-link .more i{font-size:.85em;transition:transform .2s ease}
 a.card-link:hover .more,a.card-link:focus-visible .more{text-decoration:underline;text-underline-offset:3px}
 a.card-link:hover .more i,a.card-link:focus-visible .more i{transform:translateX(4px)}
@@ -241,3 +267,26 @@ a.card-link:focus-visible{outline:2.5px solid #9A4A1F;outline-offset:3px}
 /* Jumping to a section (the Work link, the skip link) must land below the fixed
    header, not underneath it. */
 [id]{scroll-margin-top:6rem}
+
+/* ------------------------------------------------- additions, Dec 2026 */
+a.card-link .where{margin:.7rem 0 .6rem}
+/* one row per entry; add an entry by copying one <li> */
+.entries{list-style:none;margin:0 0 2rem;padding:0;display:grid;gap:.9rem}
+.entries li{border-left:3px solid var(--ochre);padding:.2rem 0 .2rem 1.1rem}
+.entries b{font-weight:600}
+.entries .status{color:var(--ink-2);font-size:var(--fs-small)}
+.block .skills b{color:var(--ink);font-weight:600}
+/* smallest phones: three links and three icons must still fit side by side */
+@media (max-width:380px){
+  .pill a{padding:.55rem .4rem}
+  .pill .icon-btn{min-width:2.2rem}
+}
+/* phones: short cards, so your jobs are not three screens down */
+@media (max-width:599px){
+  .pill .cv .wide{display:none}
+  a.card-link{display:grid;grid-template-columns:1fr auto;align-items:center;padding:1rem 1.1rem}
+  a.card-link h3,a.card-link p{grid-column:1/-1}
+  a.card-link .where,a.card-link .more{margin:.15rem 0 0;padding:0}
+  a.card-link .where li:not(:first-child){display:none}
+  .entries a,#contact a{display:inline-block;padding:.3rem 0}
+}

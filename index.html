@@ -5,11 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500;12..96,75..100,800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
-<title>Mitchelle Mzolo, Full-Stack Engineer</title>
-<meta name="description" content="Mitchelle Mzolo, full-stack engineer in Pretoria. I build the systems that move money, documents and messages between companies, and I find them when they stop.">
+<title>Mitchelle Mzolo | Full-Stack Engineer, Cloud &amp; Platform</title>
+<meta name="description" content="Mitchelle Mzolo, full-stack engineer in Gauteng. Cloud and platform work: a multi-tenant lending platform in Laravel, Vue and MySQL on AWS.">
 <link rel="stylesheet" href="site.css">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ayandamzolo.netlify.app/">
+<meta property="og:title" content="Mitchelle Mzolo | Full-Stack Engineer, Cloud &amp; Platform">
+<meta property="og:description" content="Currently the sole developer on a multi-tenant lending platform and a fibre sales platform.">
+<meta property="og:image" content="https://ayandamzolo.netlify.app/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mitchelle Mzolo, Full-Stack Engineer, Cloud &amp; Platform">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <a class="skip" href="#work">Skip to the work</a>
@@ -18,115 +29,153 @@
   <nav class="pill" aria-label="Main">
     <a class="mono-mark" href="index.html" aria-current="page">MM</a>
     <a href="#work">Work</a>
-    <a href="personal.html">Personal</a>
-    <a href="about.html">About</a>
+    <a href="#about">About</a>
+    <a href="#community">Community</a>
   </nav>
-  <div class="pill">
-    <a class="icon-btn" href="Mitchelle_Mzolo_Resume.pdf" aria-label="Download CV (PDF)" title="Download CV">
-      <i class="fa-regular fa-file-lines" aria-hidden="true"></i></a>
+  <nav class="pill" aria-label="CV and contact">
+    <a class="cv" href="Mitchelle_Mzolo_Resume.pdf" aria-label="Download CV (PDF)"><span class="wide">Download </span>CV</a>
     <a class="icon-btn" href="mailto:ayandamzolo11@gmail.com" aria-label="Email Mitchelle" title="Email">
       <i class="fa-regular fa-envelope" aria-hidden="true"></i></a>
-  </div>
+    <a class="icon-btn" href="https://www.linkedin.com/in/mitchelle-mzolo-4a87b11b5/" aria-label="LinkedIn profile" title="LinkedIn">
+      <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+  </nav>
 </div>
 
 <header class="hero">
-  <h1>Nothing should fail quietly.</h1>
-  <p class="lede">I'm Mitchelle Mzolo, a full-stack engineer in Pretoria. I build the systems that
-  move money, documents and messages between companies: bank submissions for a lending platform,
-  customer conversations and executive reporting for an internet provider, booking and discount
-  logic for a travel business. And when one of them stops without telling anyone, I am usually the
-  one who finds it.</p>
+  <img class="portrait" src="portrait.jpg" alt="Mitchelle Mzolo" width="800" height="1067">
+  <h1><span>Mitchelle Mzolo</span> <span class="sep">·</span> <span>Full-Stack Engineer</span> <span class="sep">|</span> <span>Cloud &amp; Platform</span></h1>
+  <p class="now">Currently the sole developer on a multi-tenant lending platform and a fibre sales platform.</p>
   <p class="meta">
+    <span class="chip open">Open to backend, full-stack and cloud roles</span>
     <span class="chip"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Gauteng, South Africa</span>
     <span class="chip">AWS Certified Cloud Practitioner</span>
-    <span class="chip">Full-stack engineer</span>
   </p>
 </header>
 
-<main class="block" id="work">
-  <h2>Seven kinds of problem</h2>
-  <p class="intro">Across a lending platform, an internet provider and a travel booking business.
-  The thread is the same one every time: systems that fail without telling anybody.</p>
-
+<main>
+<section class="block" id="work">
+  <h2>Selected work</h2>
   <div class="cards">
     <a class="card-link" href="work/integrations.html">
-      <h3>Integrations that cannot fail silently</h3>
-      <p>Owning the path an application takes to a bank, including a vendor cutover where nothing
-      in flight had to be resubmitted.</p>
-      <p class="cite">Lending platform</p>
-      <span class="more">Read the full story <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+      <h3>Moved bank submissions to a new vendor</h3>
+      <p>Four banks switched over, and nothing already in progress had to be resent.</p>
+      <ul class="where"><li>Lending platform</li><li>Laravel</li><li>SOAP</li><li>MySQL</li></ul>
+      <span class="more">Read more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+    </a>
+
+    <a class="card-link" href="work/outage.html">
+      <h3>Solved a month-end outage no dashboard showed</h3>
+      <p>An id column had hit its limit of 65,535. Found 4 more tables at risk.</p>
+      <ul class="where"><li>Lending platform</li><li>MySQL</li><li>Laravel</li></ul>
+      <span class="more">Read more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
     </a>
 
     <a class="card-link" href="work/documents.html">
-      <h3>Reading documents without trusting them</h3>
-      <p>Self-hosted OCR so no client document leaves the network, and a model chosen per document
-      type by measurement rather than preference.</p>
-      <p class="cite">Lending platform</p>
-      <span class="more">Read the full story <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-    </a>
-
-    <a class="card-link" href="work/conversations.html">
-      <h3>Conversations that do not waste anyone's time</h3>
-      <p>A WhatsApp bot where almost every fix is about not leaving a person hanging.</p>
-      <p class="cite">Internet provider, sole author</p>
-      <span class="more">Read the full story <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-    </a>
-
-    <a class="card-link" href="work/reporting.html">
-      <h3>Making the numbers legible</h3>
-      <p>An executive dashboard, and making a failed metric admit it failed rather than render an
-      empty chart.</p>
-      <p class="cite">Internet provider</p>
-      <span class="more">Read the full story <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-    </a>
-
-    <a class="card-link" href="work/money.html">
-      <h3>Money logic, and what happens when it changes</h3>
-      <p>A discount engine, and the harder half: recalculating a refund against what a booking
-      became rather than what it was.</p>
-      <p class="cite">Travel booking platform, sole author</p>
-      <span class="more">Read the full story <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+      <h3>Built AI that reads payslips and bank statements</h3>
+      <p>Every value is checked before it is used. Cost per read is down 24%.</p>
+      <ul class="where"><li>Lending platform</li><li>Amazon Bedrock</li><li>Laravel</li><li>S3</li></ul>
+      <span class="more">Read more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
     </a>
 
     <a class="card-link" href="work/access.html">
-      <h3>Access, and the infrastructure under it</h3>
-      <p>Multi-factor authentication, firewall rules, penetration test remediation and partner
-      SFTP onboarding. Most of it nobody asked for.</p>
-      <p class="cite">Lending platform</p>
-      <span class="more">Read the full story <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+      <h3>Blocked scripted logins with AWS WAF</h3>
+      <p>Login checks went from 6 of 12 passing to 12 of 12.</p>
+      <ul class="where"><li>Lending platform</li><li>AWS WAF</li><li>Lambda</li><li>CloudWatch</li></ul>
+      <span class="more">Read more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
     </a>
 
-    <a class="card-link" href="work/recovery.html">
-      <h3>Finding what went quiet</h3>
-      <p>Read-only first, anchored on the business reference, because a recalled identifier is
-      memory and not evidence.</p>
-      <p class="cite">All three</p>
-      <span class="more">Read the full story <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+    <a class="card-link" href="work/conversations.html">
+      <h3>Built the sales app for a fibre company</h3>
+      <p>Plus payout tools, WhatsApp bots and a dashboard: 542 of 571 commits since March 2026.</p>
+      <ul class="where"><li>Fibre sales platform</li><li>Vue 3</li><li>TypeScript</li><li>Supabase</li><li>n8n</li></ul>
+      <span class="more">Read more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+    </a>
+
+    <a class="card-link" href="work/money.html">
+      <h3>Built discounts and refunds for travel bookings</h3>
+      <p>Sole developer of the discount engine. Refunds stay right when a trip changes.</p>
+      <ul class="where"><li>Travel booking platform</li><li>Laravel</li><li>Vue</li><li>MySQL</li></ul>
+      <span class="more">Read more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
     </a>
   </div>
-</main>
-
-<section class="block">
-  <h2>Elsewhere on this site</h2>
-  <div class="cards">
-    <a class="card-link" href="personal.html">
-      <h3>Outside client work</h3>
-      <p>A Xitsonga language reference, two tools for developers, a prototype, and mentoring a
-      hackathon team to second place.</p>
-      <span class="more">See the projects <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-    </a>
-    <a class="card-link" href="about.html">
-      <h3>How I work</h3>
-      <p>Six habits, the skills behind them, and the background.</p>
-      <span class="more">Read how I work <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-    </a>
-  </div>
-
-  <ul class="links icons-only" style="margin-top:2rem">
-    <li><a href="mailto:ayandamzolo11@gmail.com" aria-label="Email Mitchelle" title="Email"><i class="fa-regular fa-envelope" aria-hidden="true"></i></a></li>
-    <li><a href="https://www.linkedin.com/in/mitchelle-mzolo-4a87b11b5/" aria-label="LinkedIn profile" title="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></li>
-    <li><a href="Mitchelle_Mzolo_Resume.pdf" aria-label="Download CV (PDF)" title="Download CV"><i class="fa-regular fa-file-lines" aria-hidden="true"></i></a></li>
-  </ul>
 </section>
+
+<section class="block" id="about">
+  <h2>About me</h2>
+  <div class="skills">
+    <div>
+      <h3>Experience</h3>
+      <dl class="facts">
+        <dt>Intermediate Full-Stack Engineer, Blue Bean Software</dt>
+        <dd>Mar 2026 to present. Main engineer on a fibre sales platform.</dd>
+        <dt>Junior Software Engineer, Blue Bean Software</dt>
+        <dd>Nov 2025 to present. Primary engineer on a multi-tenant lending platform.</dd>
+        <dt>Full-Stack Developer (contract), Hit The Road Today</dt>
+        <dd>Aug 2024 to Aug 2026. Laravel and Vue features for a travel booking platform.</dd>
+        <dt>Junior Web Developer, Umuzi Academy</dt>
+        <dd>Aug 2023 to Aug 2024. Frontend applications and Node.js REST APIs.</dd>
+      </dl>
+    </div>
+    <div>
+      <h3>Main skills</h3>
+      <dl class="facts">
+        <dt>Since Umuzi Academy</dt>
+        <dd>Vue.js, MySQL, PostgreSQL, Docker</dd>
+        <dt>Since Hit The Road Today</dt>
+        <dd>Laravel, PHP, TypeScript, Tailwind CSS, AWS</dd>
+        <dt>Since Blue Bean Software</dt>
+        <dd>Supabase, n8n, Botpress</dd>
+      </dl>
+    </div>
+    <div>
+      <h3>How I work</h3>
+      <ul>
+        <li><b>I go to the layer under the tool.</b> To understand a deploy platform, I set one up by hand.</li>
+        <li><b>The spec comes before the code.</b> Ten things that vary the same way are one interface.</li>
+        <li><b>I test demand before I build.</b> A landing page first, then the feature.</li>
+        <li><b>I prototype in something you can click.</b></li>
+        <li><b>I stay on the line while I fix it.</b> People hear from me during an outage.</li>
+        <li><b>Then I write it down.</b> Post-mortems and runbooks for the next person.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="community">
+  <h2>Community and projects</h2>
+  <!-- One <li> per entry, in this order: name · who it serves · what I did · link · status.
+       To add one, copy an <li> and change the parts. -->
+  <div class="skills">
+    <div>
+      <h3>Community</h3>
+      <ul class="entries">
+        <li><b>ModernTsonga</b> · Xitsonga speakers and learners · Built and maintain a free public
+        reference for Xitsonga phrases, proverbs and oral tradition ·
+        <a href="https://moderntsonga.netlify.app/">moderntsonga.netlify.app</a> ·
+        <span class="status">Live, ongoing</span></li>
+        <li><b>Gaming 4 Girls Hackathon</b> (Umuzi and UNICEF, 2023) · Girls learning to code ·
+        Mentored a team to 2nd place · <span class="status">Completed</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Projects</h3>
+      <ul class="entries">
+        <li><b>Persona ZA</b> · Made-up South African identities for testing forms ·
+        <a href="https://persona-za.netlify.app/">persona-za.netlify.app</a></li>
+        <li><b>BillWell</b> · Fill in a form, get a styled A4 invoice ·
+        <a href="https://billwell.netlify.app/">billwell.netlify.app</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="contact">
+  <h2>Contact</h2>
+  <p>Gauteng, South Africa<br>
+  <a href="mailto:ayandamzolo11@gmail.com">ayandamzolo11@gmail.com</a><br>
+  <a href="https://www.linkedin.com/in/mitchelle-mzolo-4a87b11b5/">linkedin.com/in/mitchelle-mzolo-4a87b11b5</a><br>
+  <a href="Mitchelle_Mzolo_Resume.pdf">CV (PDF)</a></p>
+</section>
+</main>
 </body>
 </html>

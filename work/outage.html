@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solved a month-end outage no dashboard showed | Mitchelle Mzolo</title>
+<meta name="description" content="A month-end outage on a multi-tenant lending platform: every dashboard was green, and the cause was a SMALLINT id at 65,535.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500;12..96,75..100,800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="../site.css">
+<link rel="icon" type="image/png" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ayandamzolo.netlify.app/work/outage">
+<meta property="og:title" content="Solved a month-end outage no dashboard showed | Mitchelle Mzolo">
+<meta property="og:description" content="Brokers could not create a single new lead, and every dashboard said the platform was healthy.">
+<meta property="og:image" content="https://ayandamzolo.netlify.app/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mitchelle Mzolo, Full-Stack Engineer, Cloud &amp; Platform">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<div class="chrome">
+  <nav class="pill" aria-label="Main">
+    <a class="mono-mark" href="../index.html">MM</a>
+    <a href="../index.html#work">Work</a>
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#community">Community</a>
+  </nav>
+  <nav class="pill" aria-label="CV and contact">
+    <a class="cv" href="../Mitchelle_Mzolo_Resume.pdf" aria-label="Download CV (PDF)"><span class="wide">Download </span>CV</a>
+    <a class="icon-btn" href="mailto:ayandamzolo11@gmail.com" aria-label="Email Mitchelle" title="Email">
+      <i class="fa-regular fa-envelope" aria-hidden="true"></i></a>
+    <a class="icon-btn" href="https://www.linkedin.com/in/mitchelle-mzolo-4a87b11b5/" aria-label="LinkedIn profile" title="LinkedIn">
+      <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+  </nav>
+</div>
+
+<header class="page">
+  <h1>Solved a month-end outage no dashboard showed</h1>
+  <p class="lede">Brokers could not create a single new lead, and every dashboard said the platform was healthy.</p>
+  <ul class="where">
+    <li>Lending platform</li>
+    <li>MySQL</li>
+    <li>Laravel migrations</li>
+  </ul>
+</header>
+
+<main class="body" id="main">
+  <h2>Problem</h2>
+  <p>It was month-end, the busiest time. The database held 105 of its 630 connections, server errors were close to zero, and all 12 tasks were healthy.</p>
+
+  <h2>What I did</h2>
+  <ul>
+    <li>Read the error instead of the graphs: duplicate entry 65535.</li>
+    <li>Recognised that number as the limit of an unsigned SMALLINT. The table was full by type, not by load.</li>
+    <li>Widened the id on each affected tenant database, then added a migration that does it for every tenant at deploy.</li>
+  </ul>
+
+  <figure>
+    <svg class="dg" viewBox="0 0 700 210" role="img"
+         aria-label="Left, what the dashboards showed: database connections 105 of 630, server errors near zero, 12 of 12 tasks healthy, no firewall blocks. Right, what the database said: the leads id at 65,535 of a possible 65,535.">
+      <text class="lbl" x="20" y="26">What the dashboards showed</text>
+      <rect class="node" x="20" y="40" width="300" height="34" rx="8"/>
+      <text class="small" x="34" y="62">Database connections: 105 of 630</text>
+      <rect class="node" x="20" y="82" width="300" height="34" rx="8"/>
+      <text class="small" x="34" y="104">Server errors: close to zero</text>
+      <rect class="node" x="20" y="124" width="300" height="34" rx="8"/>
+      <text class="small" x="34" y="146">Application tasks: 12 of 12 healthy</text>
+      <rect class="node" x="20" y="166" width="300" height="34" rx="8"/>
+      <text class="small" x="34" y="188">Firewall blocks: none</text>
+      <text class="lbl" x="380" y="26">What the database said</text>
+      <rect class="node" x="380" y="40" width="300" height="76" rx="8"/>
+      <text class="small" x="394" y="62">leads.id, SMALLINT UNSIGNED</text>
+      <line class="rail" x1="394" y1="86" x2="666" y2="86"/>
+      <path class="cut" d="M394 86 H666"/>
+      <text class="lbl" x="394" y="106">65,535 of 65,535</text>
+      <text class="small" x="380" y="146">Every new lead tried to reuse id 65535,</text>
+      <text class="small" x="380" y="164">so every insert failed. Updates still worked.</text>
+    </svg>
+    <figcaption>Everything on the left was true, and none of it was about the thing that had stopped.</figcaption>
+  </figure>
+
+  <h2>Result</h2>
+  <ul>
+    <li>New leads could be created again.</li>
+    <li>A search for the same mistake found four more tables at risk.</li>
+  </ul>
+</main>
+
+<nav class="nextprev" aria-label="More work">
+  <a href="../index.html#work"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All work</a>
+  <a href="documents.html" aria-label="Next story: Built AI that reads payslips and bank statements">Next story <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+</nav>
+</body>
+</html>

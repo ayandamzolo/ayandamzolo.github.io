@@ -3,13 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Integrations that cannot fail silently</title>
-<meta name="description" content="Owning the path a loan application takes to a bank, including a submission vendor cutover where nothing in flight had to be resubmitted.">
+<title>Moved bank submissions to a new vendor | Mitchelle Mzolo</title>
+<meta name="description" content="Changing the vendor that carries home loan applications to banks, without resending the ones already in progress.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500;12..96,75..100,800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="../site.css">
+<link rel="icon" type="image/png" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ayandamzolo.netlify.app/work/integrations">
+<meta property="og:title" content="Moved bank submissions to a new vendor | Mitchelle Mzolo">
+<meta property="og:description" content="Changing the vendor that carries home loan applications to banks, without resending the ones already in progress.">
+<meta property="og:image" content="https://ayandamzolo.netlify.app/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mitchelle Mzolo, Full-Stack Engineer, Cloud &amp; Platform">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -18,72 +29,40 @@
   <nav class="pill" aria-label="Main">
     <a class="mono-mark" href="../index.html">MM</a>
     <a href="../index.html#work">Work</a>
-    <a href="../personal.html">Personal</a>
-    <a href="../about.html">About</a>
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#community">Community</a>
   </nav>
-  <div class="pill">
-    <a class="icon-btn" href="../Mitchelle_Mzolo_Resume.pdf" aria-label="Download CV (PDF)" title="Download CV">
-      <i class="fa-regular fa-file-lines" aria-hidden="true"></i></a>
+  <nav class="pill" aria-label="CV and contact">
+    <a class="cv" href="../Mitchelle_Mzolo_Resume.pdf" aria-label="Download CV (PDF)"><span class="wide">Download </span>CV</a>
     <a class="icon-btn" href="mailto:ayandamzolo11@gmail.com" aria-label="Email Mitchelle" title="Email">
       <i class="fa-regular fa-envelope" aria-hidden="true"></i></a>
-  </div>
+    <a class="icon-btn" href="https://www.linkedin.com/in/mitchelle-mzolo-4a87b11b5/" aria-label="LinkedIn profile" title="LinkedIn">
+      <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+  </nav>
 </div>
 
 <header class="page">
-  <h1>Integrations that cannot fail silently</h1>
-  <p class="lede">I own the path an application takes from a lending platform to South African
-  banks, and the reconciliation of what the banks send back.</p>
+  <h1>Moved bank submissions to a new vendor</h1>
+  <p class="lede">Changing the vendor that carries home loan applications to banks, without resending the ones already in progress.</p>
   <ul class="where">
     <li>Lending platform</li>
-    <li>Primary author, 828 of 968 commits</li>
-    <li>PHP and Laravel</li>
-    <li>Blade and Vue</li>
-    <li>SOAP with WS-Security</li>
+    <li>Laravel</li>
+    <li>SOAP</li>
     <li>MySQL</li>
-    <li>Multi-tenant white labels</li>
     <li>Redis</li>
-    <li>Docker on AWS</li>
   </ul>
 </header>
 
 <main class="body" id="main">
+  <h2>Problem</h2>
+  <p>Applications in progress lived with the old vendor. Switching everything on one day would have stranded them.</p>
 
-  <h2>The problem with a submission that goes nowhere</h2>
-  <p>A home loan application is not a message. It is a person's house, a deposit already paid,
-  and a deadline in a sale agreement. When a submission fails loudly, somebody fixes it. When it
-  fails quietly, the application simply sits, and the first person to notice is the customer
-  asking why nothing has happened.</p>
-  <p>So the work is less about moving data than about making sure no state can be reached where
-  something is lost and nobody has been told.</p>
-
-  <h2>Changing vendor without asking anyone to resubmit</h2>
-  <p>The platform changed the vendor it submits through. The obvious approach is a configuration
-  flag and a migration: flip everyone to the new vendor on deploy day. That breaks every
-  application already in flight, because the old vendor holds its state and the new one has never
-  heard of it.</p>
-  <p>So instead the vendor is resolved per submission, by comparing a timestamp on that submission
-  against the cutover date. Submission time decides the route, not deploy time.</p>
-
-  <h2>Auditing production caught a routing bug I had shipped</h2>
-  <p>The first version compared the cutover date against the application's creation time. Those two
-  look equivalent and are not: a resubmission carries the original creation time with it, so any
-  application created before the cutover would route to the old vendor forever, including ones
-  being resubmitted long after the switch.</p>
-  <p>I make a habit of reading the logs after a change rather than trusting the code I just
-  wrote, and that is what surfaced it. Thirty six
-  submissions had gone out on the legacy vendor after the cutover, every one of them for an
-  application created before it, against eighteen that routed correctly. That split being perfectly
-  deterministic by creation date is what identified the cause precisely: the choice of timestamp,
-  not a race between two of them.</p>
-  <p>The fix needed a stamp written in the same update as the reference the vendor returns, so a
-  failed call cannot move it, plus a backfill setting the stamp to the creation time for rows
-  already in flight so their behaviour did not change underneath them. Then I went looking for
-  everywhere else that answered the same question without asking the resolver, and found seven more
-  call sites to route through it.</p>
-  <p>That last part is the bit that mattered. When the code on a submission and the code on its
-  documents disagree, the gateway cannot find the converted file under the other identity and
-  returns an error that names nothing useful. One wrong answer in seven places is seven silent
-  failures, so the fix belonged at the single point every caller passes through.</p>
+  <h2>What I did</h2>
+  <ul>
+    <li>Chose the vendor per submission, by comparing its own submission time with the cutover date.</li>
+    <li>Read the production logs after release and found a mistake in my first version: it compared the date the application was created, so 36 submissions went to the old vendor.</li>
+    <li>Moved that decision into one place, and pointed seven more parts of the code at it.</li>
+  </ul>
 
   <figure>
     <svg class="dg" viewBox="0 0 700 316" role="img"
@@ -102,39 +81,19 @@
       <text class="small" x="60" y="302">application submitted</text>
       <text class="small" x="660" y="302" text-anchor="end">completed</text>
     </svg>
-    <figcaption>Each bar is one application. Work already in flight completed on the vendor
-    holding it, and only new work went to the replacement. Nobody resubmitted anything.</figcaption>
+    <figcaption>Each bar is one application. Work in progress finished with the vendor that held it.</figcaption>
   </figure>
 
-  <p>Two months later, onboarding the next lender was a configuration addition rather than a code
-  change, because the resolver already knew how to answer the question "which vendor owns this
-  submission" for any date.</p>
-
-  <h2>Routing, and never rejecting on a technicality</h2>
-  <p>A companion service decides whether an application qualifies for a bank's newer origination
-  system or has to fall back to the legacy one. The important design decision is what happens when
-  a rule fails. The service does not reject the application. It routes it to the fallback and
-  returns every reason it did so, not just the first one it hit.</p>
-  <p>That difference matters to whoever reads the result. One reason sends someone back around the
-  loop to discover the next one. All of them at once lets the problem be fixed in a single pass.</p>
-
-  <h2>What the tests actually cover</h2>
+  <h2>Result</h2>
   <ul>
-    <li>A joint application submitting successfully and landing in the right target system</li>
-    <li>Authentication with a database issued key, including that its last used timestamp is stamped</li>
-    <li>An expired key being refused</li>
-    <li>Amendments and service requests against an application already in flight</li>
+    <li>Applications already in progress did not have to be sent again.</li>
+    <li>When a bank reply goes quiet, I read before I write: every query starts from the business reference, and repairs copy the bank's own stored response.</li>
   </ul>
-
-  <p class="evidence"><b>Evidence.</b> Primary author of 828 of the lending platform's 968 commits
-  across all branches. The routing service is solo work, running lint and a Pest suite in CI on
-  every push. Vendor cutover and certificate rotation runbooks are committed alongside the code.</p>
-
 </main>
 
 <nav class="nextprev" aria-label="More work">
   <a href="../index.html#work"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All work</a>
-  <a href="documents.html">Next: reading documents without trusting them</a>
+  <a href="outage.html" aria-label="Next story: Solved a month-end outage no dashboard showed">Next story <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
 </nav>
 </body>
 </html>

@@ -3,13 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Conversations that do not waste anyone's time</title>
-<meta name="description" content="A WhatsApp bot that re-engages customers with unpaid orders and hands over to a human when it cannot help. Almost every fix in it is about not leaving a person hanging.">
+<title>Built the sales app for a fibre company | Mitchelle Mzolo</title>
+<meta name="description" content="The sales app, commissions, payouts, WhatsApp bots and dashboard behind a fibre sales company.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500;12..96,75..100,800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="../site.css">
+<link rel="icon" type="image/png" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ayandamzolo.netlify.app/work/conversations">
+<meta property="og:title" content="Built the sales app for a fibre company | Mitchelle Mzolo">
+<meta property="og:description" content="I am the main engineer on the platform a fibre company sells from: 542 of its 571 commits since March 2026.">
+<meta property="og:image" content="https://ayandamzolo.netlify.app/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mitchelle Mzolo, Full-Stack Engineer, Cloud &amp; Platform">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -18,58 +29,41 @@
   <nav class="pill" aria-label="Main">
     <a class="mono-mark" href="../index.html">MM</a>
     <a href="../index.html#work">Work</a>
-    <a href="../personal.html">Personal</a>
-    <a href="../about.html">About</a>
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#community">Community</a>
   </nav>
-  <div class="pill">
-    <a class="icon-btn" href="../Mitchelle_Mzolo_Resume.pdf" aria-label="Download CV (PDF)" title="Download CV">
-      <i class="fa-regular fa-file-lines" aria-hidden="true"></i></a>
+  <nav class="pill" aria-label="CV and contact">
+    <a class="cv" href="../Mitchelle_Mzolo_Resume.pdf" aria-label="Download CV (PDF)"><span class="wide">Download </span>CV</a>
     <a class="icon-btn" href="mailto:ayandamzolo11@gmail.com" aria-label="Email Mitchelle" title="Email">
       <i class="fa-regular fa-envelope" aria-hidden="true"></i></a>
-  </div>
+    <a class="icon-btn" href="https://www.linkedin.com/in/mitchelle-mzolo-4a87b11b5/" aria-label="LinkedIn profile" title="LinkedIn">
+      <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+  </nav>
 </div>
 
 <header class="page">
-  <h1>Conversations that do not waste anyone's time</h1>
-  <p class="lede">A WhatsApp bot for an internet provider that re-engages customers with unpaid
-  orders, and hands over to a human when it cannot help.</p>
+  <h1>Built the sales app for a fibre company</h1>
+  <p class="lede">I am the main engineer on the platform a fibre company sells from: 542 of its 571 commits since March 2026.</p>
   <ul class="where">
-    <li>Internet provider</li>
-    <li>127 commits, sole author</li>
-    <li>Laravel with Inertia and Vue 3</li>
-    <li>Ziggy</li>
-    <li>TypeScript and Tailwind</li>
-    <li>Pest</li>
-    <li>WhatsApp Cloud API</li>
-    <li>S3</li>
+    <li>Fibre sales platform</li>
+    <li>Vue 3</li>
+    <li>TypeScript</li>
+    <li>Supabase</li>
+    <li>n8n</li>
+    <li>Botpress</li>
   </ul>
 </header>
 
 <main class="body" id="main">
+  <h2>Problem</h2>
+  <p>Field reps sold through a WhatsApp bot. In October 2026 WhatsApp started charging for most of its replies.</p>
 
-  <h2>The bot's second job is the hard one</h2>
-  <p>An order sits unpaid. Somebody meant to pay it and then their day happened. A message asking
-  about that order is useful. A message that promises help nobody is at a desk to give is not, and
-  it costs more trust than the nudge was ever going to earn.</p>
-  <p>So the bot has two jobs. It restarts the conversation about an unpaid order, and it gets out of
-  the way the moment it cannot help. Almost every fix I made in it is about the second job: not
-  leaving a person hanging.</p>
-
-  <h2>The kinds of fix the commit log is full of</h2>
+  <h2>What I did</h2>
   <ul>
-    <li>Do not say "shortly" to someone outside working hours. Shortly is a promise, and after
-    hours it is one nothing in the system can keep.</li>
-    <li>One support number and one set of hours, in one place, so two parts of the bot cannot quote
-    different ones. And never offer a team that is offline.</li>
-    <li>Answer a double booked installation instead of going silent. Someone telling you two
-    technicians are arriving on the same day deserves a reply, even when the reply is only that a
-    person is taking it from here.</li>
-    <li>Do not reply "didn't catch that" to someone who has just typed a date. If the parser is the
-    thing that failed, the customer is not the one who should be told they were unclear.</li>
-    <li>Hold escalations raised outside working hours, and tell the person when we reopen. The
-    escalation still goes through. It waits somewhere visible instead of landing in an empty room.</li>
-    <li>Stop sending courtesy nudges the provider is guaranteed to reject. A message that cannot be
-    delivered is not a courtesy. It is a failed send that somebody has to explain later.</li>
+    <li>Built the sales rep app: sale capture, coverage checks, orders and commissions. Live since October 2026.</li>
+    <li>Built a WhatsApp payment bot that hands over to a person when it cannot help.</li>
+    <li>Built partner bonuses, payout tools and the executive dashboard. A metric that fails says why, instead of drawing an empty chart.</li>
+    <li>Used row-level security so each user reads only what they are allowed to see.</li>
   </ul>
 
   <figure>
@@ -97,39 +91,20 @@
       <text class="lbl" x="617" y="194" text-anchor="middle">held, and the person</text>
       <text class="small" x="617" y="211" text-anchor="middle">is told when we reopen</text>
     </svg>
-    <figcaption>Both branches end with the customer knowing what happens next. The difference is
-    whether that is a person now or a stated time, and neither branch is silence.</figcaption>
+    <figcaption>How the payment bot hands over. Either way, the customer knows what happens next.</figcaption>
   </figure>
 
-  <h2>What the tests protect</h2>
-  <p>The tests are not about the conversation that goes well. They cover the shapes real traffic
-  turns up in, which is where a bot starts talking nonsense at people.</p>
+  <h2>Result</h2>
   <ul>
-    <li>Webhooks arriving out of order, so an older status cannot overwrite a newer one</li>
-    <li>Replies landing on conversations that have already been closed</li>
-    <li>Messages from senders the system has never seen before</li>
-    <li>The bot's own records disagreeing with the provider's, which is the case that decides
-    whether we trust our row or theirs</li>
+    <li>Restored commissions the day a deleted schedule was reported, and cleared 253 waiting orders.</li>
+    <li>Cut a daily report from 3.5 GB of memory to 810 MB. It had been crashing its server.</li>
+    <li>Shipped three fallbacks the same day a mapping supplier failed.</li>
   </ul>
-  <p>Each of those has a version where the customer is the one who pays for it: a stale status that
-  makes us nudge someone who already paid, or a reply that vanishes because the conversation it
-  belongs to was closed a minute earlier.</p>
-
-  <h2>Messaged, replied, paid</h2>
-  <p>Behind the bot is a funnel: how many customers were messaged, how many replied, how many paid.
-  It exists so that "is this campaign worth sending at all" has an answer that is not somebody's
-  impression of one. A nudge that moves nobody from replied to paid is not neutral. It is noise
-  arriving on a person's phone, and the funnel is what makes that visible enough to stop.</p>
-
-  <p class="evidence"><b>Evidence.</b> Sole author, 127 commits, on the internet provider's WhatsApp
-  bot. Laravel, the WhatsApp Cloud API and a Pest suite covering out of order webhooks, closed
-  conversations, unknown senders, and disagreement between our records and the provider's.</p>
-
 </main>
 
 <nav class="nextprev" aria-label="More work">
-  <a href="documents.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous: reading documents without trusting them</a>
-  <a href="reporting.html">Next: making the numbers legible</a>
+  <a href="../index.html#work"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All work</a>
+  <a href="money.html" aria-label="Next story: Built discounts and refunds for travel bookings">Next story <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
 </nav>
 </body>
 </html>
