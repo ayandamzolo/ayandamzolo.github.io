@@ -58,6 +58,7 @@
   <li>Upgraded the platform from Laravel 8 to Laravel 13 and PHP 8.4, now in testing on UAT.</li>
   <li>Built AI document reading on Amazon Bedrock, which fills in the form from payslips and bank statements.</li>
   <li>Built per-tenant MFA and partner SFTP on AWS Transfer Family, and ran penetration tests on UAT.</li>
+  <li>Put an AWS WAF challenge on the login pages to block scripted logins, with a tested rollback.</li>
   <li>Maintain the bank integrations over SOAP: submissions, quotes and acceptances.</li>
   <li>Deploy and monitor the platform on AWS: ECS, RDS, S3, CloudWatch and WAF.</li>
   <li>Support production: find the root cause, fix it, and write the post-mortem and runbook.</li>
@@ -69,6 +70,7 @@
   <li>Built the sales rep app: sale capture, coverage checks, orders and commissions. Live since October 2026.</li>
   <li>Built partner bonuses, payout tools and the executive dashboard, and extended the commission engine.</li>
   <li>Built a WhatsApp payment bot, with AI answers limited to an approved knowledge base.</li>
+  <li>Built a staff inbox where people take over WhatsApp chats from the bot and call clients.</li>
   <li>Maintain the Supabase backend: database functions, row-level security, migrations and API integrations.</li>
   <li>Maintain n8n workflows with error handling and retries, and the DigitalOcean server they run on.</li>
   <li>Support production: diagnose incidents across the whole stack and fix the root cause.</li>
@@ -80,7 +82,7 @@
 <ul>
   <li>Built the promotion and discount engine as sole developer, including refunds when a trip changes.</li>
   <li>Built booking rescheduling end to end, from the API to the notification emails.</li>
-  <li>Built features for suppliers, bookings and the cart in Laravel, Inertia.js and Vue 3.</li>
+  <li>Built two-way reviews between travellers and suppliers, with replies and moderation.</li>
   <li>Built the search bar, sorting and route details on the trip results page, plus favourites.</li>
   <li>Updated the Popular Journeys cards so one click fills in every stop on the route.</li>
 </ul>
